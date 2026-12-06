@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -89,12 +90,18 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
+
 function SchoolLogo() {
   return (
     <a href="#home" className="school-brand" aria-label={school.name}>
-      <div className="brand-emblem">
-        <School size={25} strokeWidth={1.7} />
-      </div>
+      <Image
+        src="/logo.png"
+        alt="R M Public Sr. Sec. School Logo"
+        width={52}
+        height={52}
+        className="brand-logo"
+        priority
+      />
       <div className="brand-copy">
         <span className="brand-name">R M PUBLIC</span>
         <span className="brand-subtitle">SR. SEC. SCHOOL</span>
@@ -102,6 +109,7 @@ function SchoolLogo() {
     </a>
   );
 }
+
 
 export default function Home() {
   return (
@@ -546,7 +554,7 @@ export default function Home() {
 
           <div className="footer-bottom">
             <p>
-              © {new Date().getFullYear()} R M Public Sr. Sec. School.
+              © 2026 R M Public Sr. Sec. School.
               All rights reserved.
             </p>
             <a href="#home">
