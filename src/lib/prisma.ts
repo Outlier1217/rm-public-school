@@ -15,15 +15,25 @@ function createPrismaClient() {
 
   const adapter = new PrismaPg({
     connectionString,
-    ssl: false,
+    ssl: process.env.DATABASE_SSL === "true"
+      ? { rejectUnauthorized: true }
+      : false,
   });
 
   return new PrismaClient({ adapter });
 }
 
-export const prisma =
-  globalForPrisma.prisma ?? createPrismaClient();
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, property) {
+    if (!globalForPrisma.prisma) {
+      globalForPrisma.prisma = createPrismaClient();
+    }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+    const client = globalForPrisma.prisma;
+    const value = Reflect.get(client, property, client);
+
+    return typeof value === "function"
+      ? value.bind(client)
+      : value;
+  },
+});
